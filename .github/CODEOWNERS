@@ -1,0 +1,4 @@
+# One team owns the repository. A review is always requested from somebody who knows
+# it, and GitHub will not let anyone approve their own pull request, so a change still
+# reaches a second pair of eyes whoever wrote it.
+*   @edenai/engineering

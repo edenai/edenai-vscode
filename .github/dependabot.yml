@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # The dependency tree is small and entirely development-time: nothing here is bundled
+  # into the published extension, which declares no runtime dependencies at all.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+
+  # The actions the release runs with. They are referenced by movable major tags today,
+  # so this is what keeps them from drifting unwatched.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci

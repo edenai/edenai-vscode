@@ -1,0 +1,13 @@
+# An allowlist, not a denylist: everything is left out, and what ships is named.
+#
+# The other way round, anything added to this repository ships by default, and the
+# first time anyone notices is when it is already on the Marketplace. A set of review
+# notes and a test runner config went out that way before this was turned around.
+**
+
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!assets/icon.png
+!out/**/*.js

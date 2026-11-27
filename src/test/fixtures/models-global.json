@@ -1,0 +1,1348 @@
+{
+	"object": "list",
+	"data": [
+		{
+			"id": "claude-sonnet-5.5",
+			"object": "model",
+			"created": 1790917997,
+			"owned_by": "anthropic",
+			"mode": "chat",
+			"context_length": 1000000,
+			"max_input_tokens": 1000000,
+			"max_output_tokens": 128000,
+			"description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade.",
+			"capabilities": {
+				"input_modalities": [
+					"text",
+					"image",
+					"file"
+				],
+				"output_modalities": [
+					"text"
+				],
+				"supports_reasoning": true,
+				"supports_web_search": true,
+				"supports_batch": true,
+				"supports_tool_choice": true,
+				"supports_computer_use": true,
+				"supports_prompt_caching": true,
+				"supports_response_schema": true,
+				"supports_system_messages": false,
+				"supports_function_calling": true,
+				"supports_native_streaming": false,
+				"supports_assistant_prefill": false,
+				"supports_embedding_image_input": false,
+				"supports_parallel_function_calling": false
+			},
+			"pricing": {
+				"input_cost_per_token": 2e-06,
+				"output_cost_per_token": 1e-05,
+				"provider_specific_entry": {
+					"us": 1.1
+				},
+				"cache_read_input_token_cost": 1e-07,
+				"input_cost_per_token_batches": 1e-06,
+				"output_cost_per_token_batches": 5e-06,
+				"search_context_cost_per_query": {
+					"search_context_size_low": 0.01,
+					"search_context_size_high": 0.01,
+					"search_context_size_medium": 0.01
+				},
+				"cache_creation_input_token_cost": 2.5e-06,
+				"cache_read_input_token_cost_batches": 5e-08,
+				"cache_creation_input_token_cost_above_1hr": 4e-06
+			},
+			"pricing_endpoint": "anthropic/claude-sonnet-5-5",
+			"regions": [
+				{
+					"code": "eu",
+					"name": "Europe"
+				},
+				{
+					"code": "global",
+					"name": "Global"
+				},
+				{
+					"code": "us",
+					"name": "United States"
+				}
+			],
+			"hugging_face_id": null,
+			"open_weights": null,
+			"knowledge_cutoff": null,
+			"reasoning": {
+				"mandatory": true,
+				"supported_efforts": [
+					"low",
+					"medium",
+					"high",
+					"xhigh",
+					"max"
+				],
+				"default_effort": "high",
+				"supports_max_tokens": null
+			},
+			"alias_of": null,
+			"endpoints": [
+				{
+					"id": "databricks/databricks-claude-sonnet-5-5@eu",
+					"object": "model",
+					"created": 1790917997,
+					"owned_by": "databricks",
+					"model_name": "databricks-claude-sonnet-5-5",
+					"context_length": 1000000,
+					"max_input_tokens": 1000000,
+					"max_output_tokens": 128000,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": {
+						"mandatory": true,
+						"supported_efforts": [
+							"low",
+							"medium",
+							"high",
+							"xhigh",
+							"max"
+						],
+						"default_effort": "high",
+						"supports_max_tokens": null
+					},
+					"supported_parameters": [
+						"temperature",
+						"top_p",
+						"max_tokens",
+						"stop",
+						"tools",
+						"tool_choice",
+						"response_format",
+						"reasoning_effort"
+					],
+					"description": "Claude Sonnet 5.5 is Anthropic's model for building features, fixing bugs, and creating documents. It supports a 1 million token context window and up to 128,000 output tokens. This endpoint is hosted by Databricks.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text",
+							"image",
+							"file"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": false,
+						"supports_system_messages": false,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_token": 1e-05,
+						"input_dbu_cost_per_token": 2.8571e-05,
+						"output_dbu_cost_per_token": 0.00014286,
+						"cache_read_input_token_cost": 2e-07,
+						"cache_creation_input_token_cost": 2.5e-06,
+						"cache_creation_input_token_cost_above_1hr": 4e-06
+					},
+					"list_pricing": {
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_token": 1e-05,
+						"input_dbu_cost_per_token": 2.8571e-05,
+						"output_dbu_cost_per_token": 0.00014286,
+						"cache_read_input_token_cost": 2e-07,
+						"cache_creation_input_token_cost": 2.5e-06,
+						"cache_creation_input_token_cost_above_1hr": 4e-06
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "eu",
+							"name": "Europe"
+						}
+					],
+					"zero_data_retention": false,
+					"alias_of": null
+				},
+				{
+					"id": "databricks/databricks-claude-sonnet-5-5",
+					"object": "model",
+					"created": 1790917997,
+					"owned_by": "databricks",
+					"model_name": "databricks-claude-sonnet-5-5",
+					"context_length": 1000000,
+					"max_input_tokens": 1000000,
+					"max_output_tokens": 128000,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": {
+						"mandatory": true,
+						"supported_efforts": [
+							"low",
+							"medium",
+							"high",
+							"xhigh",
+							"max"
+						],
+						"default_effort": "high",
+						"supports_max_tokens": null
+					},
+					"supported_parameters": [
+						"temperature",
+						"top_p",
+						"max_tokens",
+						"stop",
+						"tools",
+						"tool_choice",
+						"response_format",
+						"reasoning_effort"
+					],
+					"description": "Claude Sonnet 5.5 is Anthropic's model for building features, fixing bugs, and creating documents. It supports a 1 million token context window and up to 128,000 output tokens. This endpoint is hosted by Databricks.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text",
+							"image",
+							"file"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": false,
+						"supports_system_messages": false,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_token": 1e-05,
+						"input_dbu_cost_per_token": 2.8571e-05,
+						"output_dbu_cost_per_token": 0.00014286,
+						"cache_read_input_token_cost": 2e-07,
+						"cache_creation_input_token_cost": 2.5e-06,
+						"cache_creation_input_token_cost_above_1hr": 4e-06
+					},
+					"list_pricing": {
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_token": 1e-05,
+						"input_dbu_cost_per_token": 2.8571e-05,
+						"output_dbu_cost_per_token": 0.00014286,
+						"cache_read_input_token_cost": 2e-07,
+						"cache_creation_input_token_cost": 2.5e-06,
+						"cache_creation_input_token_cost_above_1hr": 4e-06
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "global",
+							"name": "Global"
+						}
+					],
+					"zero_data_retention": false,
+					"alias_of": null
+				},
+				{
+					"id": "deepinfra/anthropic/claude-sonnet-5-5",
+					"object": "model",
+					"created": 1790780828,
+					"owned_by": "deepinfra",
+					"model_name": "anthropic/claude-sonnet-5-5",
+					"context_length": 1000000,
+					"max_input_tokens": null,
+					"max_output_tokens": 128000,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": {
+						"mandatory": true,
+						"supported_efforts": [
+							"low",
+							"medium",
+							"high",
+							"xhigh",
+							"max"
+						],
+						"default_effort": "high",
+						"supports_max_tokens": null
+					},
+					"supported_parameters": [
+						"temperature",
+						"top_p",
+						"max_tokens",
+						"stop",
+						"frequency_penalty",
+						"presence_penalty",
+						"logit_bias",
+						"tools",
+						"tool_choice",
+						"response_format",
+						"reasoning_effort"
+					],
+					"description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text",
+							"image"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": false,
+						"supports_response_schema": true,
+						"supports_system_messages": false,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_token": 1e-05
+					},
+					"list_pricing": {
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_token": 1e-05
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "us",
+							"name": "United States"
+						}
+					],
+					"zero_data_retention": false,
+					"alias_of": null
+				}
+			],
+			"endpoint_count": 10
+		},
+		{
+			"id": "deepseek-v4.1-flash-1017",
+			"object": "model",
+			"created": 1795583523,
+			"owned_by": "deepseek",
+			"mode": "chat",
+			"context_length": 1048576,
+			"max_input_tokens": 1048576,
+			"max_output_tokens": 32768,
+			"description": null,
+			"capabilities": {
+				"input_modalities": [
+					"text",
+					"image"
+				],
+				"output_modalities": [
+					"text"
+				],
+				"supports_reasoning": true,
+				"supports_web_search": true,
+				"supports_batch": true,
+				"supports_tool_choice": true,
+				"supports_computer_use": false,
+				"supports_prompt_caching": true,
+				"supports_response_schema": true,
+				"supports_system_messages": true,
+				"supports_function_calling": true,
+				"supports_native_streaming": false,
+				"supports_assistant_prefill": true,
+				"supports_embedding_image_input": false,
+				"supports_parallel_function_calling": false
+			},
+			"pricing": {
+				"input_cost_per_token": 9.749999999999999e-08,
+				"output_cost_per_token": 3.8999999999999997e-07,
+				"web_search_cost_per_call": 0.00037271715,
+				"cache_read_input_token_cost": 1.95e-09
+			},
+			"pricing_endpoint": "qwen/deepseek-v4.1-flash-1017",
+			"regions": [
+				{
+					"code": "ap",
+					"name": "Asia"
+				},
+				{
+					"code": "eu",
+					"name": "Europe"
+				},
+				{
+					"code": "global",
+					"name": "Global"
+				},
+				{
+					"code": "us",
+					"name": "United States"
+				}
+			],
+			"hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+			"open_weights": true,
+			"knowledge_cutoff": null,
+			"reasoning": null,
+			"alias_of": null,
+			"endpoints": [
+				{
+					"id": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+					"object": "model",
+					"created": 1795583523,
+					"owned_by": "ovhcloud",
+					"model_name": "DeepSeek-V4.1-Flash-1017",
+					"context_length": 1048576,
+					"max_input_tokens": null,
+					"max_output_tokens": 262144,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+					"open_weights": true,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the deepseek-flash API model name.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": false,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": false,
+						"supports_computer_use": false,
+						"supports_prompt_caching": false,
+						"supports_response_schema": false,
+						"supports_system_messages": false,
+						"supports_function_calling": false,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 3.1e-07,
+						"output_cost_per_token": 1.25e-06
+					},
+					"list_pricing": {
+						"input_cost_per_token": 3.1e-07,
+						"output_cost_per_token": 1.25e-06
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "eu",
+							"name": "Europe"
+						}
+					],
+					"zero_data_retention": true,
+					"alias_of": null
+				},
+				{
+					"id": "scaleway/deepseek-v4.1-flash-1017",
+					"object": "model",
+					"created": 1791211484,
+					"owned_by": "scaleway",
+					"model_name": "deepseek-v4.1-flash-1017",
+					"context_length": 256000,
+					"max_input_tokens": null,
+					"max_output_tokens": 32768,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+					"open_weights": true,
+					"knowledge_cutoff": null,
+					"reasoning": {
+						"mandatory": false,
+						"supported_efforts": [
+							"none",
+							"low",
+							"high",
+							"max"
+						],
+						"default_effort": "high",
+						"supports_max_tokens": null
+					},
+					"supported_parameters": null,
+					"description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the deepseek-flash API model name.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text",
+							"image"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": true,
+						"supports_system_messages": false,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 6.560998146518024e-07,
+						"output_cost_per_token": 1.968299443955407e-06,
+						"cache_read_input_token_cost": 1.3121996293036048e-07
+					},
+					"list_pricing": {
+						"input_cost_per_token": 6.560998146518024e-07,
+						"output_cost_per_token": 1.968299443955407e-06,
+						"cache_read_input_token_cost": 1.3121996293036048e-07
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "eu",
+							"name": "Europe"
+						}
+					],
+					"zero_data_retention": true,
+					"alias_of": null
+				},
+				{
+					"id": "tencent/deepseek-v4.1-flash-1017",
+					"object": "model",
+					"created": 1793077988,
+					"owned_by": "tencent",
+					"model_name": "deepseek-v4.1-flash-1017",
+					"context_length": 1000000,
+					"max_input_tokens": 1000000,
+					"max_output_tokens": 384000,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the deepseek-flash API model name.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text",
+							"image"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": true,
+						"supports_system_messages": false,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 1.5e-07,
+						"output_cost_per_token": 6e-07,
+						"cache_read_input_token_cost": 3e-09
+					},
+					"list_pricing": {
+						"input_cost_per_token": 1.5e-07,
+						"output_cost_per_token": 6e-07,
+						"cache_read_input_token_cost": 3e-09
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "ap",
+							"name": "Asia"
+						}
+					],
+					"zero_data_retention": true,
+					"alias_of": null
+				}
+			],
+			"endpoint_count": 16
+		},
+		{
+			"id": "command-a-translate-08-2025",
+			"object": "model",
+			"created": 1795065165,
+			"owned_by": "cohere",
+			"mode": "chat",
+			"context_length": 8992,
+			"max_input_tokens": 8000,
+			"max_output_tokens": null,
+			"description": null,
+			"capabilities": {
+				"input_modalities": [
+					"text"
+				],
+				"output_modalities": [
+					"text"
+				],
+				"supports_reasoning": false,
+				"supports_web_search": false,
+				"supports_batch": false,
+				"supports_tool_choice": true,
+				"supports_computer_use": false,
+				"supports_prompt_caching": false,
+				"supports_response_schema": true,
+				"supports_system_messages": false,
+				"supports_function_calling": true,
+				"supports_native_streaming": false,
+				"supports_assistant_prefill": false,
+				"supports_embedding_image_input": false,
+				"supports_parallel_function_calling": false
+			},
+			"pricing": {
+				"input_cost_per_token": 0.0,
+				"output_cost_per_token": 0.0
+			},
+			"pricing_endpoint": "cohere/command-a-translate-08-2025",
+			"regions": [
+				{
+					"code": "us",
+					"name": "United States"
+				}
+			],
+			"hugging_face_id": null,
+			"open_weights": null,
+			"knowledge_cutoff": null,
+			"reasoning": null,
+			"alias_of": null,
+			"endpoints": [
+				{
+					"id": "cohere/command-a-translate-08-2025",
+					"object": "model",
+					"created": 1795065165,
+					"owned_by": "cohere",
+					"model_name": "command-a-translate-08-2025",
+					"context_length": 8992,
+					"max_input_tokens": 8000,
+					"max_output_tokens": null,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": [
+						"temperature",
+						"top_p",
+						"max_tokens",
+						"stop",
+						"seed",
+						"frequency_penalty",
+						"presence_penalty",
+						"tools",
+						"tool_choice"
+					],
+					"description": null,
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": false,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": false,
+						"supports_response_schema": true,
+						"supports_system_messages": false,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 0.0,
+						"output_cost_per_token": 0.0
+					},
+					"list_pricing": {
+						"input_cost_per_token": 0.0,
+						"output_cost_per_token": 0.0
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "us",
+							"name": "United States"
+						}
+					],
+					"zero_data_retention": false,
+					"alias_of": null
+				}
+			],
+			"endpoint_count": 1
+		},
+		{
+			"id": "nano-banana-pro-preview",
+			"object": "model",
+			"created": 1788066616,
+			"owned_by": "google",
+			"mode": "chat",
+			"context_length": null,
+			"max_input_tokens": 131072,
+			"max_output_tokens": 32768,
+			"description": null,
+			"capabilities": {
+				"input_modalities": [
+					"text"
+				],
+				"output_modalities": [
+					"text"
+				],
+				"supports_reasoning": false,
+				"supports_web_search": false,
+				"supports_batch": false,
+				"supports_tool_choice": false,
+				"supports_computer_use": false,
+				"supports_prompt_caching": false,
+				"supports_response_schema": false,
+				"supports_system_messages": false,
+				"supports_function_calling": false,
+				"supports_native_streaming": false,
+				"supports_assistant_prefill": false,
+				"supports_embedding_image_input": false,
+				"supports_parallel_function_calling": false
+			},
+			"pricing": {
+				"input_cost_per_image": 0.0011,
+				"input_cost_per_token": 2e-06,
+				"output_cost_per_image": 0.134,
+				"output_cost_per_token": 1.2e-05,
+				"output_cost_per_image_token": 0.00012
+			},
+			"pricing_endpoint": "google/nano-banana-pro-preview",
+			"regions": [
+				{
+					"code": "global",
+					"name": "Global"
+				}
+			],
+			"hugging_face_id": null,
+			"open_weights": null,
+			"knowledge_cutoff": null,
+			"reasoning": null,
+			"alias_of": null,
+			"endpoints": [
+				{
+					"id": "google/nano-banana-pro-preview",
+					"object": "model",
+					"created": 1788066616,
+					"owned_by": "google",
+					"model_name": "nano-banana-pro-preview",
+					"context_length": null,
+					"max_input_tokens": 131072,
+					"max_output_tokens": 32768,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": [
+						"temperature",
+						"top_p",
+						"max_tokens",
+						"stop",
+						"frequency_penalty",
+						"presence_penalty",
+						"logprobs",
+						"tools",
+						"tool_choice",
+						"response_format",
+						"reasoning_effort"
+					],
+					"description": null,
+					"source": "https://ai.google.dev/gemini-api/docs/pricing",
+					"capabilities": {
+						"input_modalities": [
+							"text"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": false,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": false,
+						"supports_computer_use": false,
+						"supports_prompt_caching": false,
+						"supports_response_schema": false,
+						"supports_system_messages": false,
+						"supports_function_calling": false,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_image": 0.0011,
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_image": 0.134,
+						"output_cost_per_token": 1.2e-05,
+						"output_cost_per_image_token": 0.00012
+					},
+					"list_pricing": {
+						"input_cost_per_image": 0.0011,
+						"input_cost_per_token": 2e-06,
+						"output_cost_per_image": 0.134,
+						"output_cost_per_token": 1.2e-05,
+						"output_cost_per_image_token": 0.00012
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "global",
+							"name": "Global"
+						}
+					],
+					"zero_data_retention": false,
+					"alias_of": null
+				}
+			],
+			"endpoint_count": 1
+		},
+		{
+			"id": "carina-60b",
+			"object": "model",
+			"created": 1788457256,
+			"owned_by": "compactifai",
+			"mode": "chat",
+			"context_length": null,
+			"max_input_tokens": null,
+			"max_output_tokens": null,
+			"description": null,
+			"capabilities": {
+				"input_modalities": [
+					"text"
+				],
+				"output_modalities": [
+					"text"
+				],
+				"supports_reasoning": true,
+				"supports_web_search": false,
+				"supports_batch": false,
+				"supports_tool_choice": true,
+				"supports_computer_use": false,
+				"supports_prompt_caching": true,
+				"supports_response_schema": true,
+				"supports_system_messages": true,
+				"supports_function_calling": true,
+				"supports_native_streaming": false,
+				"supports_assistant_prefill": false,
+				"supports_embedding_image_input": false,
+				"supports_parallel_function_calling": false
+			},
+			"pricing": {
+				"input_cost_per_token": 2.2e-08,
+				"output_cost_per_token": 8.5e-08,
+				"cache_read_input_token_cost": 2.2e-09
+			},
+			"pricing_endpoint": "compactifai/carina-60b",
+			"regions": [
+				{
+					"code": "eu",
+					"name": "Europe"
+				},
+				{
+					"code": "global",
+					"name": "Global"
+				},
+				{
+					"code": "us",
+					"name": "United States"
+				}
+			],
+			"hugging_face_id": null,
+			"open_weights": null,
+			"knowledge_cutoff": null,
+			"reasoning": null,
+			"alias_of": null,
+			"endpoints": [
+				{
+					"id": "compactifai/carina-60b@eu",
+					"object": "model",
+					"created": 1788457256,
+					"owned_by": "compactifai",
+					"model_name": "carina-60b",
+					"context_length": null,
+					"max_input_tokens": null,
+					"max_output_tokens": null,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": null,
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": true,
+						"supports_system_messages": true,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 2.2e-08,
+						"output_cost_per_token": 8.5e-08,
+						"cache_read_input_token_cost": 2.2e-09
+					},
+					"list_pricing": {
+						"input_cost_per_token": 2.2e-08,
+						"output_cost_per_token": 8.5e-08,
+						"cache_read_input_token_cost": 2.2e-09
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "eu",
+							"name": "Europe"
+						}
+					],
+					"zero_data_retention": null,
+					"alias_of": null
+				},
+				{
+					"id": "compactifai/carina-60b",
+					"object": "model",
+					"created": 1788457256,
+					"owned_by": "compactifai",
+					"model_name": "carina-60b",
+					"context_length": null,
+					"max_input_tokens": null,
+					"max_output_tokens": null,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": null,
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": true,
+						"supports_system_messages": true,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 2.2e-08,
+						"output_cost_per_token": 8.5e-08,
+						"cache_read_input_token_cost": 2.2e-09
+					},
+					"list_pricing": {
+						"input_cost_per_token": 2.2e-08,
+						"output_cost_per_token": 8.5e-08,
+						"cache_read_input_token_cost": 2.2e-09
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "global",
+							"name": "Global"
+						}
+					],
+					"zero_data_retention": null,
+					"alias_of": null
+				},
+				{
+					"id": "compactifai/carina-60b@us",
+					"object": "model",
+					"created": 1788457256,
+					"owned_by": "compactifai",
+					"model_name": "carina-60b",
+					"context_length": null,
+					"max_input_tokens": null,
+					"max_output_tokens": null,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": null,
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": true,
+						"supports_system_messages": true,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 2.2e-08,
+						"output_cost_per_token": 8.5e-08,
+						"cache_read_input_token_cost": 2.2e-09
+					},
+					"list_pricing": {
+						"input_cost_per_token": 2.2e-08,
+						"output_cost_per_token": 8.5e-08,
+						"cache_read_input_token_cost": 2.2e-09
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "us",
+							"name": "United States"
+						}
+					],
+					"zero_data_retention": null,
+					"alias_of": null
+				}
+			],
+			"endpoint_count": 3
+		},
+		{
+			"id": "~deepseek-flash-latest",
+			"object": "model",
+			"created": 1795583523,
+			"owned_by": "deepseek",
+			"mode": "chat",
+			"context_length": 1048576,
+			"max_input_tokens": 1048576,
+			"max_output_tokens": 32768,
+			"description": null,
+			"capabilities": {
+				"input_modalities": [
+					"text",
+					"image"
+				],
+				"output_modalities": [
+					"text"
+				],
+				"supports_reasoning": true,
+				"supports_web_search": true,
+				"supports_batch": true,
+				"supports_tool_choice": true,
+				"supports_computer_use": false,
+				"supports_prompt_caching": true,
+				"supports_response_schema": true,
+				"supports_system_messages": true,
+				"supports_function_calling": true,
+				"supports_native_streaming": false,
+				"supports_assistant_prefill": true,
+				"supports_embedding_image_input": false,
+				"supports_parallel_function_calling": false
+			},
+			"pricing": {
+				"input_cost_per_token": 9.749999999999999e-08,
+				"output_cost_per_token": 3.8999999999999997e-07,
+				"web_search_cost_per_call": 0.00037271715,
+				"cache_read_input_token_cost": 1.95e-09
+			},
+			"pricing_endpoint": "qwen/deepseek-v4.1-flash-1017",
+			"regions": [
+				{
+					"code": "ap",
+					"name": "Asia"
+				},
+				{
+					"code": "eu",
+					"name": "Europe"
+				},
+				{
+					"code": "global",
+					"name": "Global"
+				},
+				{
+					"code": "us",
+					"name": "United States"
+				}
+			],
+			"hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+			"open_weights": true,
+			"knowledge_cutoff": null,
+			"reasoning": null,
+			"alias_of": "deepseek-v4.1-flash-1017",
+			"endpoints": [
+				{
+					"id": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+					"object": "model",
+					"created": 1795583523,
+					"owned_by": "ovhcloud",
+					"model_name": "DeepSeek-V4.1-Flash-1017",
+					"context_length": 1048576,
+					"max_input_tokens": null,
+					"max_output_tokens": 262144,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+					"open_weights": true,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the deepseek-flash API model name.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": false,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": false,
+						"supports_computer_use": false,
+						"supports_prompt_caching": false,
+						"supports_response_schema": false,
+						"supports_system_messages": false,
+						"supports_function_calling": false,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 3.1e-07,
+						"output_cost_per_token": 1.25e-06
+					},
+					"list_pricing": {
+						"input_cost_per_token": 3.1e-07,
+						"output_cost_per_token": 1.25e-06
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "eu",
+							"name": "Europe"
+						}
+					],
+					"zero_data_retention": true,
+					"alias_of": null
+				},
+				{
+					"id": "arkanecloud/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+					"object": "model",
+					"created": 1793250768,
+					"owned_by": "arkanecloud",
+					"model_name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+					"context_length": 1048576,
+					"max_input_tokens": null,
+					"max_output_tokens": 393216,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+					"open_weights": true,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the deepseek-flash API model name.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text",
+							"image"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": false,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": true,
+						"supports_system_messages": true,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 3e-07,
+						"output_cost_per_token": 1.2e-06,
+						"cache_read_input_token_cost": 7.5e-08
+					},
+					"list_pricing": {
+						"input_cost_per_token": 3e-07,
+						"output_cost_per_token": 1.2e-06,
+						"cache_read_input_token_cost": 7.5e-08
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "eu",
+							"name": "Europe"
+						},
+						{
+							"code": "global",
+							"name": "Global"
+						}
+					],
+					"zero_data_retention": null,
+					"alias_of": null
+				},
+				{
+					"id": "tencent/deepseek-v4.1-flash-1017",
+					"object": "model",
+					"created": 1793077988,
+					"owned_by": "tencent",
+					"model_name": "deepseek-v4.1-flash-1017",
+					"context_length": 1000000,
+					"max_input_tokens": 1000000,
+					"max_output_tokens": 384000,
+					"quantization": null,
+					"retirement_date": null,
+					"hugging_face_id": null,
+					"open_weights": null,
+					"knowledge_cutoff": null,
+					"reasoning": null,
+					"supported_parameters": null,
+					"description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the deepseek-flash API model name.",
+					"source": null,
+					"capabilities": {
+						"input_modalities": [
+							"text",
+							"image"
+						],
+						"output_modalities": [
+							"text"
+						],
+						"supports_reasoning": true,
+						"supports_web_search": false,
+						"supports_batch": false,
+						"supports_tool_choice": true,
+						"supports_computer_use": false,
+						"supports_prompt_caching": true,
+						"supports_response_schema": true,
+						"supports_system_messages": false,
+						"supports_function_calling": true,
+						"supports_native_streaming": false,
+						"supports_assistant_prefill": false,
+						"supports_embedding_image_input": false,
+						"supports_parallel_function_calling": false
+					},
+					"pricing": {
+						"input_cost_per_token": 1.5e-07,
+						"output_cost_per_token": 6e-07,
+						"cache_read_input_token_cost": 3e-09
+					},
+					"list_pricing": {
+						"input_cost_per_token": 1.5e-07,
+						"output_cost_per_token": 6e-07,
+						"cache_read_input_token_cost": 3e-09
+					},
+					"discount": null,
+					"discount_ends_at": null,
+					"regions": [
+						{
+							"code": "ap",
+							"name": "Asia"
+						}
+					],
+					"zero_data_retention": true,
+					"alias_of": null
+				}
+			],
+			"endpoint_count": 16
+		}
+	]
+}
