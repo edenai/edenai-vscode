@@ -1,0 +1,110 @@
+{
+  "name": "eden-ai",
+  "displayName": "Eden AI",
+  "description": "Eden AI provider for GitHub Copilot Chat. Store your Eden AI key in the editor and choose between the global host and the European one.",
+  "version": "0.1.0",
+  "publisher": "edenai",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#040F31",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/edenai/edenai-vscode.git"
+  },
+  "homepage": "https://github.com/edenai/edenai-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/edenai/edenai-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.131.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "eden ai",
+    "edenai",
+    "language-models",
+    "copilot",
+    "github-copilot",
+    "byok",
+    "gateway",
+    "llm",
+    "ai",
+    "chat"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguageModelChatProvider:edenai"
+  ],
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "edenai",
+        "displayName": "Eden AI",
+        "managementCommand": "edenai.manage"
+      }
+    ],
+    "commands": [
+      {
+        "command": "edenai.manage",
+        "title": "Manage Key and Region",
+        "category": "Eden AI"
+      },
+      {
+        "command": "edenai.chooseModels",
+        "title": "Choose Models",
+        "category": "Eden AI"
+      }
+    ],
+    "configuration": {
+      "title": "Eden AI",
+      "properties": {
+        "edenai.region": {
+          "type": "string",
+          "enum": [
+            "global",
+            "eu"
+          ],
+          "enumDescriptions": [
+            "Reach every model in the catalogue.",
+            "Reach only models cleared for European processing. A model that is not cleared is refused before any provider is contacted."
+          ],
+          "default": "global",
+          "markdownDescription": "Which Eden AI host serves your requests. Each request goes to the host in force when it is sent, and is never retried on the other one. A chat that is **already open** keeps its history: continuing it after a change sends what was already said to the new host, because the editor hands the whole conversation back on every turn. Start a new chat to keep a conversation on one host.",
+          "scope": "application"
+        },
+        "edenai.models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "The models that appear in the chat picker, by id. Choose them with **Eden AI: Choose Models** rather than by hand: the command lists what your key actually reaches. An id the host in force does not list is kept rather than dropped, so that reviewing the choice in one region does not forget the other one. Remove such an id here if you no longer want it.",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./tsconfig.build.json",
+    "watch": "tsc -w -p ./tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p ./tsconfig.json",
+    "test": "vitest run",
+    "clean": "node -e \"fs.rmSync('out',{recursive:true,force:true});fs.rmSync('eden-ai.vsix',{force:true})\"",
+    "package": "npm run clean && vsce package --out eden-ai.vsix",
+    "verify-package": "node scripts/verify-package.mjs eden-ai.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0",
+    "yaml": "^2.9.1"
+  }
+}

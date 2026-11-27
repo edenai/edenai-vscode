@@ -1,0 +1,186 @@
+name: release
+
+# A tag, and nothing else. There is no manual trigger: a button beside a job that spends
+# a version number is one misclick away from spending it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# The running release is never cancelled by a newer one. That is all this does: a third
+# arrival can still replace the one waiting behind it, and a person can still cancel a
+# run by hand. It protects a publish in progress from being interrupted halfway, which
+# is the state with no artifact kept and no record of what went out.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Unprivileged on purpose. Everything that runs the repository's own code runs here,
+  # where there is no token to take, and what comes out is one file and its digest.
+  build:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.identity.outputs.version }}
+      digest: ${{ steps.digest.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Ancestry is checked below, and a shallow clone cannot answer it.
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The cheap refusals first, before a minute is spent installing anything.
+      - name: The tag names the version in the manifest
+        id: identity
+        run: |
+          tagged="${GITHUB_REF_NAME#v}"
+          manifest="$(node -p 'require("./package.json").version')"
+          if [ "$tagged" != "$manifest" ]; then
+            echo "tag $GITHUB_REF_NAME does not match manifest version $manifest"
+            exit 1
+          fi
+          echo "version=$manifest" >> "$GITHUB_OUTPUT"
+
+      - name: The changelog opens on this version
+        run: |
+          manifest="$(node -p 'require("./package.json").version')"
+          first="$(grep -m1 '^## ' CHANGELOG.md)"
+          # -F and -x: a version is full of dots, and dots match anything in a pattern.
+          if ! printf '%s\n' "$first" | grep -Fxq -- "## $manifest"; then
+            echo "CHANGELOG.md opens on '$first', not on '## $manifest'"
+            exit 1
+          fi
+
+      - name: The tagged commit is one the default branch can reach
+        run: |
+          # Everything else here is read out of the tagged commit: the tests, the
+          # manifest, the changelog, this file. Three strings from one commit agreeing
+          # with each other is not review. Whether the branch everyone reviews can
+          # reach the commit is the one fact that comes from outside it.
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "$GITHUB_SHA is not on main. Release from a reviewed commit."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - name: Package
+        run: npm run package
+
+      - name: Open the package and read what is in it
+        env:
+          RELEASE_VERSION: ${{ steps.identity.outputs.version }}
+        run: npm run verify-package
+
+      - name: Digest
+        id: digest
+        run: |
+          set -euo pipefail
+          # Through a variable, and checked. Written straight into `echo`, a hasher that
+          # failed still leaves a step that succeeded and an output that is empty, and
+          # the first thing to notice would be the check after someone had approved it.
+          sha="$(sha256sum eden-ai.vsix | cut -d' ' -f1)"
+          if ! printf '%s' "$sha" | grep -Eq '^[0-9a-f]{64}$'; then
+            echo "that is not a sha256: '$sha'"
+            exit 1
+          fi
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          # Printed where the person approving the release will actually look. The
+          # output above is for the next job; a reviewer cannot read it.
+          {
+            echo "### eden-ai.vsix"
+            echo ""
+            echo "- version: ${{ steps.identity.outputs.version }}"
+            echo "- commit: $GITHUB_SHA"
+            echo "- sha256: \`$sha\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: eden-ai-vsix
+          path: eden-ai.vsix
+          if-no-files-found: error
+
+  # Gated. What a person approves is the file above, which exists and can be downloaded
+  # and looked at before they say yes, rather than a commit that has not been built yet.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: read
+      # The whole credential. The job asks GitHub for a short-lived token that says
+      # which repository, which workflow file and which environment it came from, and
+      # the Marketplace trades it for a credential that lasts fifteen minutes. There is
+      # no stored secret to leak, to rotate, or to lose when somebody leaves.
+      id-token: write
+    steps:
+      # Into a directory of its own, so that nothing arriving with it lands where a
+      # package manager will later read it as configuration.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: eden-ai-vsix
+          path: package
+
+      - name: One file, and it is the one that was approved
+        env:
+          EXPECTED: ${{ needs.build.outputs.digest }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          # An artifact name is a label. The digest is what ties what was looked at to
+          # what is about to go out under a number that cannot be reused. The count
+          # matters too: the digest names one file and says nothing about its company.
+          if [ "$(find package -mindepth 1 | wc -l)" -ne 1 ] || [ ! -f package/eden-ai.vsix ] || [ -L package/eden-ai.vsix ]; then
+            echo "the artifact should hold exactly one regular file, eden-ai.vsix"
+            find package -mindepth 1
+            exit 1
+          fi
+          echo "$EXPECTED  package/eden-ai.vsix" | sha256sum --check --strict
+          echo "publishing $VERSION"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      # In a directory of its own, away from the artifact and away from anything this
+      # repository would be read out of. This job checks out no source and runs no
+      # script of ours, and --ignore-scripts keeps the tool's own install quiet too.
+      # Pinned exactly: this is the program that speaks to the Marketplace.
+      - name: The publishing tool, and nothing else
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tool"
+          cd "$RUNNER_TEMP/tool"
+          npm init -y > /dev/null
+          npm install --ignore-scripts --no-audit --no-fund @vscode/vsce@4.1.1
+
+      # The digest is checked once more immediately above the command that spends the
+      # version, rather than three steps earlier with an npm install in between.
+      #
+      # No token. The identity is the run itself, vouched for by GitHub and trusted by
+      # a policy on the publisher naming this repository, this workflow file and this
+      # environment. Which means the three of them are now part of the credential: a
+      # rename of any one is a release that stops working rather than one that leaks.
+      - name: Publish to the Marketplace
+        env:
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          echo "$EXPECTED  package/eden-ai.vsix" | sha256sum --check --strict
+          "$RUNNER_TEMP/tool/node_modules/.bin/vsce" publish --oidc --packagePath package/eden-ai.vsix
