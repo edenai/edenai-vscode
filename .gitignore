@@ -1,0 +1,9 @@
+node_modules/
+out/
+*.vsix
+.vscode-test/
+
+# The review log. It records every finding of every review, including the ones not
+# acted on, which is a map of the soft spots rather than a description of the code.
+# Kept locally; publishing it is a one-line decision, unpublishing it is not one at all.
+docs/reviews.md
