@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import { CachingCatalog } from "./catalog/cache";
-import type { Log, Notifier } from "./core/contracts";
+import type { Log } from "./core/contracts";
 import { connectRefresh, connectSelectionRefresh } from "./core/wiring";
 import { HttpCatalog } from "./gateway/catalog";
 import { HttpChat } from "./gateway/chat";
@@ -18,10 +18,13 @@ const VENDOR = "edenai";
  */
 export function activate(context: vscode.ExtensionContext): void {
 	const log = createLog(context);
-	const notifier: Notifier = {
-		warn: (message) => void vscode.window.showWarningMessage(message),
-	};
-	const state = new ExtensionState(context.secrets, log, notifier);
+	// One object for everything that opens on screen, so `host/ui.ts` remains the only
+	// place that calls the editor's dialogs. The state's parameter is still typed as the
+	// one-method notifier port, so it can do nothing but warn: the narrowing is the
+	// port's job, not the object's, and a warning written again here is the same call
+	// implemented twice.
+	const ui = new EditorUi();
+	const state = new ExtensionState(context.secrets, log, ui);
 	// The key travels from the state to the gateway and stops there. The cache in
 	// front of it is what keeps a picker that reopens often from being a round trip.
 	const catalog = new CachingCatalog({
@@ -49,7 +52,7 @@ export function activate(context: vscode.ExtensionContext): void {
 		selection: state,
 		catalog,
 		scope: () => state.scope(),
-		ui: new EditorUi(),
+		ui,
 	});
 
 	context.subscriptions.push(
