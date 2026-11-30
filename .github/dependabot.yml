@@ -10,8 +10,9 @@ updates:
     commit-message:
       prefix: deps
 
-  # The actions the release runs with. They are referenced by movable major tags today,
-  # so this is what keeps them from drifting unwatched.
+  # The actions the release runs with. They are pinned to commit SHAs, which is what the
+  # compliance scanner asks for and what stops a tag moving under us. Pinning costs us the
+  # automatic updates a tag would have given, so this is what keeps them from going stale.
   - package-ecosystem: github-actions
     directory: /
     schedule:
