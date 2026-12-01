@@ -49,6 +49,33 @@ repository does not ship unless it is named there, and `verify-package` opens th
 archive and refuses anything that is in it and should not be, including a compiled test
 and an inlined source map.
 
+## The one pinned exception
+
+`package.json` forces `minimatch` to exactly `11.0.9`. That version sits outside the
+`^10.2.6` range `@vscode/vsce` declares, so this is a deliberate exception rather than an
+ordinary upgrade: the combination is one nobody upstream tests, and vsce is the tool that
+builds what gets published.
+
+It is there because the patched release for a denial-of-service advisory in that package
+is `11.0.1`, vsce had not widened its range, and Dependabot could not resolve it on its
+own. The exception was taken on evidence rather than hope: two packages built by CI on the
+same runner, differing only by this setting, produced the same twenty-five shipped files
+with every built file identical, and only the manifest carrying the `overrides` field
+itself.
+
+It is pinned exactly rather than left as a range because a range would walk us into the
+next untested combination on the first lockfile refresh, silently. Each move is meant to
+be a diff somebody reads.
+
+**Remove it when `@vscode/vsce` declares a range that already includes the patched
+version.** At that point the override does nothing except freeze a transitive dependency,
+and freezing one for no reason is how a tree goes stale.
+
+Note also that it does not reach the publishing job, which installs vsce into a temporary
+directory of its own with neither this lockfile nor these overrides. That job uploads a
+file that already exists, so the advisory is not reachable there, but "no open alerts" is
+a statement about this repository's tree and not about that install.
+
 ## How a release works
 
 A release is a tag. Pushing `v0.1.0` starts two jobs. The first one has no credentials: it
