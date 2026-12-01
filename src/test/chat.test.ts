@@ -6,7 +6,7 @@ import type {
 	ToolCall,
 } from "../core/contracts";
 import { GatewayFailure, isCancellation } from "../core/failure";
-import type { HttpFetch, HttpResponse } from "../gateway/transport";
+import { type HttpFetch, type HttpResponse, userAgentFor } from "../gateway/transport";
 import { HttpChat } from "../gateway/chat";
 import { runCompletion } from "../chat/run";
 import { toChatMessages } from "../host/messages";
@@ -152,6 +152,16 @@ describe("a streamed completion over HTTP", () => {
 		expect(init?.headers["Authorization"]).toBe(`Bearer ${KEY}`);
 		expect(init?.headers["Accept"]).toBe("text/event-stream");
 		expect(init?.redirect).toBe("error");
+	});
+
+	it("names the extension and the editor in its user agent", async () => {
+		const named = new HttpChat({
+			credentials: reader(KEY),
+			fetch: transport,
+			userAgent: userAgentFor("0.1.0", "1.136.1"),
+		});
+		await collect(named.stream(REQUEST, () => GLOBAL, new AbortController().signal));
+		expect(calls[0]?.headers["User-Agent"]).toBe("EdenAI-VSCode/0.1.0 VSCode/1.136.1");
 	});
 
 	it("sends the conversation as the host expects it", async () => {
