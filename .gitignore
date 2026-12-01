@@ -7,3 +7,11 @@ out/
 # acted on, which is a map of the soft spots rather than a description of the code.
 # Kept locally; publishing it is a one-line decision, unpublishing it is not one at all.
 docs/reviews.md
+
+# Anything carrying a key. This extension needs no environment file to build or run,
+# which is exactly why one would arrive here unnoticed: nobody is looking for it. A
+# repository is public from its first push, and a key committed once is a key to rotate
+# rather than a commit to amend.
+.env
+.env.*
+!.env.example
