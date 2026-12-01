@@ -62,6 +62,7 @@ const AFTER_THE_ANSWER_MS = 5_000;
 export interface HttpChatDependencies {
 	readonly credentials: CredentialReader;
 	readonly fetch: HttpFetch;
+	readonly userAgent?: string | undefined;
 	readonly log?: Log | undefined;
 }
 
@@ -180,7 +181,7 @@ export class HttpChat implements CompletionSource {
 			return await this.deps.fetch(`${scope.baseUrl}${CHAT_PATH}`, {
 				method: "POST",
 				headers: {
-					...authorize(key, "text/event-stream"),
+					...authorize(key, "text/event-stream", this.deps.userAgent),
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify(bodyFor(request)),

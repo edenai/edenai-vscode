@@ -4,6 +4,7 @@ import type { Log } from "./core/contracts";
 import { connectRefresh, connectSelectionRefresh } from "./core/wiring";
 import { HttpCatalog } from "./gateway/catalog";
 import { HttpChat } from "./gateway/chat";
+import { userAgentFor } from "./gateway/transport";
 import { EdenAiChatProvider } from "./host/provider";
 import { chooseModels, manage } from "./host/manage";
 import { EditorUi } from "./host/ui";
@@ -25,10 +26,11 @@ export function activate(context: vscode.ExtensionContext): void {
 	// implemented twice.
 	const ui = new EditorUi();
 	const state = new ExtensionState(context.secrets, log, ui);
+	const userAgent = userAgentFor(String(context.extension.packageJSON.version), vscode.version);
 	// The key travels from the state to the gateway and stops there. The cache in
 	// front of it is what keeps a picker that reopens often from being a round trip.
 	const catalog = new CachingCatalog({
-		source: new HttpCatalog({ credentials: state, fetch: globalThis.fetch, log }),
+		source: new HttpCatalog({ credentials: state, fetch: globalThis.fetch, userAgent, log }),
 		clock: () => Date.now(),
 		log,
 	});
@@ -36,7 +38,7 @@ export function activate(context: vscode.ExtensionContext): void {
 		credentials: state,
 		// Its own client: a chat request is a POST that streams, where the catalogue is
 		// a GET that is cached. They share the transport and nothing else.
-		completions: new HttpChat({ credentials: state, fetch: globalThis.fetch, log }),
+		completions: new HttpChat({ credentials: state, fetch: globalThis.fetch, userAgent, log }),
 		scope: () => state.scope(),
 		region: state,
 		tokens: new HeuristicTokenEstimator(),

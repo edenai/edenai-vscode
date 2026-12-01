@@ -105,8 +105,26 @@ export function cancellation(signal: AbortSignal): Error {
 	return error;
 }
 
-export function authorize(key: string, accept: string): Record<string, string> {
-	return { Authorization: `Bearer ${key}`, Accept: accept };
+/**
+ * The headers every request carries. The user agent names this extension and the editor: the
+ * platform's own says only "node", and the gateway tells a chat in VS Code from any other
+ * program by it.
+ */
+export function authorize(
+	key: string,
+	accept: string,
+	userAgent?: string,
+): Record<string, string> {
+	return {
+		Authorization: `Bearer ${key}`,
+		Accept: accept,
+		...(userAgent === undefined ? {} : { "User-Agent": userAgent }),
+	};
+}
+
+/** What the extension calls itself on every request: `EdenAI-VSCode/0.1.0 VSCode/1.136.1`. */
+export function userAgentFor(extensionVersion: string, editorVersion: string): string {
+	return `EdenAI-VSCode/${extensionVersion} VSCode/${editorVersion}`;
 }
 
 export function failureFor(status: number, scope: GatewayScope): GatewayFailure {

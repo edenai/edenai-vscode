@@ -8,6 +8,7 @@ import { authorize, failureFor, requireKey } from "./transport";
 export interface HttpCatalogDependencies {
 	readonly credentials: CredentialReader;
 	readonly fetch: HttpFetch;
+	readonly userAgent?: string | undefined;
 	readonly log?: Log | undefined;
 }
 
@@ -45,7 +46,7 @@ export class HttpCatalog implements CatalogSource {
 		try {
 			response = await this.deps.fetch(url, {
 				method: "GET",
-				headers: authorize(key, "application/json"),
+				headers: authorize(key, "application/json", this.deps.userAgent),
 				signal,
 				redirect: "error",
 			});
