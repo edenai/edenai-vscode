@@ -1,7 +1,7 @@
 {
   "name": "eden-ai",
   "displayName": "Eden AI",
-  "description": "Eden AI provider for GitHub Copilot Chat. Store your Eden AI key in the editor and choose between the global host and the European one.",
+  "description": "Around 1,000 models from 80+ providers in GitHub Copilot Chat, behind one Eden AI key. Pick the models you want, and choose the global host or the European one.",
   "version": "0.1.0",
   "publisher": "edenai",
   "license": "MIT",
